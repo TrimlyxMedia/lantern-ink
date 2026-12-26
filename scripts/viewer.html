@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- viewer.html - the player behind "film.mjs serve": the film page in a frame, a slider and the sound of out/mix.wav if there is one. MIT licence. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Look at the film</title>
+<style>
+  body { margin: 0; background: #17181b; color: #ddd; font: 14px/1.5 system-ui, sans-serif; }
+  main { width: 960px; max-width: 100vw; margin: 16px auto; }
+  iframe { width: 960px; height: 540px; border: 0; background: #000; display: block; }
+  #bar { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  input[type=range] { flex: 1; min-width: 300px; }
+  button { background: #2b2d33; color: #eee; border: 1px solid #44474f; border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer; }
+  #where { min-width: 190px; font-variant-numeric: tabular-nums; }
+  #text { white-space: pre-wrap; color: #f2b880; }
+</style>
+<main>
+  <iframe id="page"></iframe>
+  <div id="bar">
+    <button id="play">Play</button><button id="back">&lt; frame</button><button id="next">frame &gt;</button>
+    <input id="slider" type="range" min="0" value="0"><span id="where">loading</span>
+  </div>
+  <div id="shots"></div>
+  <p id="text"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+// the words of this address go on to the film page: ?s=1&ss=2 for the full quality, ?v=side for a view from the side
+const words = new URLSearchParams('s=.5&ss=1'); for (const [k, v] of new URLSearchParams(location.search)) words.set(k, v);
+const frame = $('page'); frame.src = 'index.html?' + words;
+let page, film, now = 0, busy = false, wanted = null, playing = null, sound = null;
+
+async function show(f) {
+  wanted = Math.max(0, Math.min(film.frames - 1, f)); if (busy) return;
+  busy = true;
+  try {
+    while (wanted !== null) {
+      now = wanted; wanted = null; await page.renderAt(now / film.fps);
+      const shot = film.shots.find(s => now >= s.from && now <= s.to);
+      $('slider').value = now; $('where').textContent = `f${now}  ${(now / film.fps).toFixed(2)} s  ${shot ? shot.name : ''}`;
+    }
+  } catch (e) { $('text').textContent = String(e.stack || e); stopPlaying(); }
+  busy = false;
+}
+function stopPlaying() { playing = null; sound?.pause(); $('play').textContent = 'Play'; }
+async function play() {
+  if (playing) return stopPlaying();
+  const from = now >= film.frames - 1 ? 0 : now, begin = performance.now(), me = playing = {}; $('play').textContent = 'Stop';
+  if (sound) { sound.currentTime = from / film.fps; await sound.play().catch(() => { }); }
+  while (playing === me) { // frames are left out when the computer is too slow, the time stays right
+    const f = from + Math.floor((sound && !sound.paused ? sound.currentTime - from / film.fps : (performance.now() - begin) / 1000) * film.fps);
+    if (f >= film.frames) { await show(film.frames - 1); break; }
+    if (f !== now) await show(f); else await sleep(4);
+  }
+  if (playing === me) stopPlaying();
+}
+(async () => {
+  for (;;) { page = frame.contentWindow; if (page.READY) break; await sleep(150); }
+  if (!page.READY.ok) { $('where').textContent = 'error'; $('text').textContent = page.READY.error || 'The page reports an error.'; return; }
+  film = page.FILM; document.title = film.title || document.title; $('slider').max = film.frames - 1;
+  for (const s of film.shots) {
+    const b = document.createElement('button');
+    b.textContent = `${s.name}  f${s.from}`; b.onclick = () => { stopPlaying(); show(s.from); };
+    $('shots').append(b, ' ');
+  }
+  $('slider').oninput = e => { stopPlaying(); show(+e.target.value); };
+  $('play').onclick = play; $('back').onclick = () => { stopPlaying(); show(now - 1); }; $('next').onclick = () => { stopPlaying(); show(now + 1); };
+  addEventListener('keydown', e => {
+    if (e.key === ' ') { e.preventDefault(); play(); }
+    if (e.key === 'ArrowLeft') $('back').click();
+    if (e.key === 'ArrowRight') $('next').click();
+  });
+  const file = await fetch('out/mix.wav').catch(() => null);
+  if (file?.ok) sound = new Audio(URL.createObjectURL(await file.blob()));
+  show(0);
+})();
+</script>
+</html>
