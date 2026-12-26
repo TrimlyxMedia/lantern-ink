@@ -1,0 +1,12 @@
+[
+  { "name": "Rain on the planks", "file": "rain.ogg", "frame": 0, "gain_db": -20, "pan": -0.08, "fade_in": 0.3, "fade_out": 0.5, "loop": true },
+  { "name": "Wind from the front", "file": "wind.ogg", "frame": 0, "gain_db": -22, "pan": 0.2, "fade_in": 0.4, "fade_out": 0.5 },
+  { "name": "Left boot 1", "file": "step-wood-1.ogg", "frame": 6, "gain_db": -8, "pan": 0.04 },
+  { "name": "Right boot 1", "file": "step-wood-2.ogg", "frame": 19, "gain_db": -8.5, "pan": -0.05 },
+  { "name": "Left boot 2", "file": "step-wood-3.ogg", "frame": 32, "gain_db": -7.5, "pan": 0.05 },
+  { "name": "Thunder, a moment after the lightning", "file": "thunder.ogg", "frame": 44, "gain_db": -1, "pan": 0.15, "fade_in": 0.02, "fade_out": 0.6 },
+  { "name": "Right boot 2", "file": "step-wood-4.ogg", "frame": 45, "gain_db": -8, "pan": -0.04 },
+  { "name": "Left boot 3", "file": "step-wood-1.ogg", "frame": 58, "gain_db": -9, "pan": 0.04, "rate": 0.94, "again": true },
+  { "name": "The sleeve goes up with the lantern", "file": "cloth.ogg", "frame": 62, "gain_db": -6, "pan": -0.1 },
+  { "name": "Right boot 3, the keeper stands", "file": "step-wood-3.ogg", "frame": 68, "gain_db": -9.5, "pan": -0.03, "rate": 0.92, "again": true }
+]
