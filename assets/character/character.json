@@ -1,0 +1,41 @@
+{
+  "files": {
+    "model": "keeper.glb",
+    "clips": "clips.json",
+    "textures": {
+      "face": "face_old.png",
+      "lips": "lips.jpg"
+    }
+  },
+  "height": 1.74,
+  "palette": {
+    "skin": "#cc997a",
+    "hair": "#838991",
+    "hair2": "#e5e6df",
+    "brow": "#666362",
+    "coat": "#46756f",
+    "neck": "#a64032",
+    "trousers": "#383d4b",
+    "boots": "#293942",
+    "buttons": "#62442a",
+    "ink": "#120d10",
+    "eye": "#e4ded2",
+    "iris": "#415954"
+  },
+  "expressions": [
+    "blinkL",
+    "blinkR",
+    "browUp",
+    "browDown",
+    "mouthOpen",
+    "smile",
+    "sad",
+    "wide",
+    "press"
+  ],
+  "grips": [
+    "handle",
+    "lanternBail",
+    "flatHand"
+  ]
+}
