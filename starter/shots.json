@@ -1,0 +1,29 @@
+{
+  "title": "Start template",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "frames": 96,
+  "shots": [
+    { "name": "path", "from": 0, "to": 59 },
+    { "name": "face", "from": 60, "to": 95 }
+  ],
+  "flashes": [40],
+  "marks": {
+    "steps": [
+      [-33, -20, "Left", -0.56],
+      [-20, -7, "Right", 0],
+      [-7, 6, "Left", 0.56],
+      [6, 19, "Right", 1.12],
+      [19, 32, "Left", 1.68],
+      [32, 45, "Right", 2.24],
+      [45, 58, "Left", 2.8],
+      [58, 68, "Right", 2.8]
+    ],
+    "strike": 40,
+    "lift": [60, 79],
+    "search": [66, 77, 88],
+    "blinks": [15, 43, 75],
+    "exhale": [64, 84]
+  }
+}
