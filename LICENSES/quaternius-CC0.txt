@@ -1,0 +1,15 @@
+Universal Animation Library and Universal Animation Library 2, by Quaternius (quaternius.com)
+Text of the licence file that comes with both packs:
+
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
